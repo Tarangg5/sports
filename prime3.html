@@ -10,7 +10,7 @@
   </style>
 </head>
 <body>
-  <h3>Redirecting to NS Player...</h3><br><br>
+  <h3>SONU RANJAN is Redirecting you to NS Player...</h3><br><br>
   <a id="play" class="btn" href="#">LAUNCH NS PLAYER</a>
 
   <script>
@@ -33,7 +33,7 @@
     // Pipe format URL banana
     const fullStream = `${STREAM}?|Cookie=${COOKIE}&User-Agent=${USER_AGENT}&drmScheme=clearkey&drmLicense=${DRM_KEYS.join(",")}`;
 
-    const link = `intent://${fullStream}#Intent;scheme=https;type=application/dash+xml;package=com.genuine.leone;end`;
+    const link = `intent://${fullStream}#Intent;scheme=https;type=video/*;package=com.genuine.leone;S.title=Star_Sports_1_Hindi_HD;end`;
 
     document.getElementById("play").href = link;
     setTimeout(() => location.href = link, 1000);
