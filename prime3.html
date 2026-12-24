@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NS Player Redirect</title>
+  <title>SONU RANJAN is Redirecting you to NS Player</title>
   <style>
     body { background:#0b0b0b; color:#00ffcc; font-family:sans-serif; text-align:center; padding-top:30%; }
     .btn { border:2px solid #00ffcc; padding:15px 30px; color:#00ffcc; text-decoration:none; font-weight:bold; border-radius:50px; }
@@ -17,12 +17,11 @@
     // 1. Stream URL (https:// ke bina)
     const STREAM = "jiotvpllive.cdn.jio.com/bpk-tv/Star_Sports_HD1_Hindi_BTS/WDVLive/index.mpd";
 
-    // 2. Headers & Cookie (agar zaroorat ho to yahan dalein, warna "" chhod dein)
+    // 2. Cookie aur User-Agent
     const COOKIE = "__hdnea__=st=1798117506~exp=1798139106~acl=/bpk-tv/Star_Sports_HD1_Hindi_BTS/WDVLive/*~hmac=7486d5cf0c213bebbfb59678216d9ad3ca0ed083f2d187836aca97856eb2b647";
     const USER_AGENT = "Mozilla/5.0";
-    const REFERER = "https://example.com/";
 
-    // 3. Multiple DRM Keys (ClearKey format: "KID:KEY")
+    // 3. Aapki 5 ClearKey pairs
     const DRM_KEYS = [
       "a1ce6b9514f35174bda80ddd425bfd88:5c5e158724eced92f92ca8286fb28fd9",
       "dd2fa604afc45e528f8a2283bf3cb628:bf01e6e8ff74797fb5215fead779e8b9",
@@ -31,23 +30,10 @@
       "11073b8f426e5092a2effada3bfaf721:5d1c59a8052956bd056810f260161e5f"
     ];
 
-    // Intent extras banana
-    let extras = [];
-    if (COOKIE) extras.push("S.headers=" + encodeURIComponent("Cookie: " + COOKIE));
-    if (USER_AGENT) extras.push("S.user_agent=" + encodeURIComponent(USER_AGENT));
-    if (REFERER) extras.push("S.referer=" + encodeURIComponent(REFERER));
+    // Pipe format URL banana
+    const fullStream = `${STREAM}?|Cookie=${COOKIE}&User-Agent=${USER_AGENT}&drmScheme=clearkey&drmLicense=${DRM_KEYS.join(",")}`;
 
-    if (DRM_KEYS.length > 0) {
-      extras.push("S.drm_scheme=clearkey");
-      // Sabhi keys ko comma se jod kar encode karna
-      extras.push("S.drm_license_uri=" + encodeURIComponent(DRM_KEYS.join(",")));
-    }
-
-    const extraString = extras.length > 0 ? extras.join(";") + ";" : "";
-
-    const link = "intent://" + STREAM +
-      "#Intent;scheme=https;type=video/*;package=com.genuine.leone;" +
-      extraString + "end";
+    const link = `intent://${fullStream}#Intent;scheme=https;type=application/dash+xml;package=com.genuine.leone;end`;
 
     document.getElementById("play").href = link;
     setTimeout(() => location.href = link, 1000);
